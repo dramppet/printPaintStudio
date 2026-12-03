@@ -1,3 +1,12 @@
-from django.shortcuts import render
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import ListView
 
-# Create your views here.
+from .models import Notification
+
+
+class Inbox(LoginRequiredMixin, ListView):
+    template_name = "notifications/inbox.html"
+    paginate_by = 20
+
+    def get_queryset(self):
+        return Notification.objects.filter(recipient=self.request.user).select_related("order")
