@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="{% url 'orders:studio_queue' %}">Studio queue</a></p>
+  <article class="card">
+    <h1>{{ order.title }}</h1>
+    <dl>
+      <dt>Customer</dt><dd>{{ order.customer.username }}</dd>
+      <dt>Status</dt><dd>{{ order.get_status_display }}</dd>
+      <dt>Service</dt><dd>{{ order.get_service_type_display }}</dd>
+      <dt>Quantity</dt><dd>{{ order.quantity }}</dd>
+      {% if order.target_height_mm %}<dt>Height</dt><dd>{{ order.target_height_mm }} mm</dd>{% endif %}
+      {% if order.print_material %}<dt>Material</dt><dd>{{ order.print_material }}</dd>{% endif %}
+      {% if order.paint_scheme %}<dt>Paint scheme</dt><dd>{{ order.paint_scheme }}</dd>{% endif %}
+    </dl>
+    {{ order.customer_notes|linebreaks }}
+    <div class="actions">
+      {% if order.model_file %}<a href="{% url 'orders:studio_download' order.pk 'model' %}">Download STL</a>{% endif %}
+      {% if order.reference_image %}<a href="{% url 'orders:studio_download' order.pk 'reference' %}">Download reference</a>{% endif %}
+    </div>
+  </article>
+{% endblock %}

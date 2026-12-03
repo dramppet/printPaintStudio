@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Inbox</h1>
+  {% for notification in object_list %}
+    <article class="card notice">
+      <a href="{% url 'orders:detail' notification.order_id %}">{{ notification.message }}</a>
+      <small>{{ notification.created_at|date:"j M Y, H:i" }}</small>
+    </article>
+  {% empty %}<p>You have no notifications yet.</p>{% endfor %}
+  {% include "shared/pagination.html" %}
+{% endblock %}

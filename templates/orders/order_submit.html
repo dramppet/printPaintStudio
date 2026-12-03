@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="{% url 'orders:detail' order.pk %}">Back to order</a></p>
+  <section class="form-panel">
+    <h1>Submit {{ order.title }}?</h1>
+    <p>The studio will receive your order for review.</p>
+    {% include "shared/form.html" with submit_label="Submit order" %}
+  </section>
+{% endblock %}

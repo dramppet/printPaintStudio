@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="{% url 'orders:detail' order.pk %}">Back to order</a></p>
+  <section class="form-panel">
+    <h1>Edit {{ order.title }}</h1>
+    
+    {% include "shared/form.html" with submit_label="Save draft" %}
+  </section>
+{% endblock %}

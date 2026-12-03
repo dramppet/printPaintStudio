@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1>3D printing and hand painting</h1>
+    <p>Upload an STL for printing or send a photo of a figure you want painted.</p>
+    {% if user.is_authenticated %}
+      <a class="button" href="{% url 'orders:create' %}">Start an order</a>
+    {% else %}
+      <a class="button" href="{% url 'accounts:register' %}">Create an account</a>
+    {% endif %}
+    <a class="button secondary" href="{% url 'portfolio:list' %}">View gallery</a>
+  </section>
+  {% if showcases %}
+    <h2>Recent work</h2>
+    <div class="grid">
+      {% for showcase in showcases %}{% include "portfolio/card.html" %}{% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

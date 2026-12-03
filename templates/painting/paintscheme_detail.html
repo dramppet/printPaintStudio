@@ -1,0 +1,6 @@
+{% extends "painting/inventory_detail.html" %}
+{% block attributes %}
+  {{ object.description|linebreaks }}
+  <p>Visible to customers: {{ object.is_public|yesno:"Yes,No" }}</p>
+  <ul>{% for paint in object.paints.all %}<li>{{ paint }} · {{ paint.hex_color }}</li>{% endfor %}</ul>
+{% endblock %}

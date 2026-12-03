@@ -1,0 +1,9 @@
+{% extends "painting/inventory_detail.html" %}
+{% block attributes %}
+  <dl>
+    <dt>Color</dt><dd>{{ object.hex_color }}</dd>
+    <dt>Paint type</dt><dd>{{ object.get_paint_type_display }}</dd>
+    <dt>Finish</dt><dd>{{ object.get_finish_display }}</dd>
+    <dt>Available</dt><dd>{{ object.is_available|yesno:"Yes,No" }}</dd>
+  </dl>
+{% endblock %}

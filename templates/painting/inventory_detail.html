@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with route="painting:"|add:resource|add:"_list" %}
+    <p><a href="{% url route %}">{{ label }}</a></p>
+  {% endwith %}
+  <article class="card">
+    <h1>{{ object }}</h1>
+    {% block attributes %}{% endblock %}
+    <div class="actions">
+      {% with route="painting:"|add:resource|add:"_update" %}
+        <a class="button" href="{% url route object.pk %}">Edit</a>
+      {% endwith %}
+      {% with route="painting:"|add:resource|add:"_delete" %}
+        <a href="{% url route object.pk %}">Delete</a>
+      {% endwith %}
+    </div>
+  </article>
+{% endblock %}

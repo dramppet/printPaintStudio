@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with route="painting:"|add:resource|add:"_list" %}<p><a href="{% url route %}">{{ label }}</a></p>{% endwith %}
+  <section class="form-panel">
+    <h1>Add paint</h1>
+    
+    {% include "shared/form.html" with submit_label="Save" %}
+  </section>
+{% endblock %}

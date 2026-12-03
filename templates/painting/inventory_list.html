@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="heading">
+    <h1>{{ label }}</h1>
+    {% with route="painting:"|add:resource|add:"_create" %}
+      <a class="button" href="{% url route %}">Add item</a>
+    {% endwith %}
+  </div>
+  <form method="get" class="filters">
+    <label>Search by name <input name="q" value="{{ request.GET.q }}"></label>
+    <label>Sort
+      <select name="sort">
+        <option value="">A–Z</option>
+        <option value="reverse"{% if request.GET.sort == "reverse" %} selected{% endif %}>Z–A</option>
+      </select>
+    </label>
+    <button>Apply</button>
+  </form>
+  <div class="grid">
+    {% for item in object_list %}
+      <article class="card">
+        {% with route="painting:"|add:resource|add:"_detail" %}
+          <h2><a href="{% url route item.pk %}">{{ item }}</a></h2>
+        {% endwith %}
+      </article>
+    {% empty %}<p>No matching items.</p>{% endfor %}
+  </div>
+{% endblock %}

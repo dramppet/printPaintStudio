@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Gallery</h1>
+  <div class="grid">
+    {% for showcase in object_list %}
+      {% include "portfolio/card.html" %}
+    {% empty %}<p>No projects have been published yet.</p>{% endfor %}
+  </div>
+  {% include "shared/pagination.html" %}
+{% endblock %}

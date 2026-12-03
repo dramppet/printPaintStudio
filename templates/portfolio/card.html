@@ -1,0 +1,6 @@
+<article class="card gallery-card">
+  <a href="{% url 'portfolio:detail' showcase.pk %}">
+    <img src="{% url 'portfolio:image' showcase.pk 'after' %}" alt="{{ showcase.title }}" loading="lazy">
+    <h2>{{ showcase.title }}</h2>
+  </a>
+</article>

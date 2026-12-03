@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="{% url 'accounts:register' %}">Create an account</a></p>
+  <section class="form-panel">
+    <h1>Sign in</h1>
+    
+    {% include "shared/form.html" with submit_label="Sign in" %}
+  </section>
+{% endblock %}

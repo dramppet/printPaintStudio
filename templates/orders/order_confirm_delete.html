@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="{% url 'orders:detail' order.pk %}">Back to order</a></p>
+  <section class="form-panel">
+    <h1>Delete {{ order.title }}?</h1>
+    <p>This action permanently removes the draft.</p>
+    {% include "shared/form.html" with submit_label="Delete draft" %}
+  </section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Studio queue</h1>
+  <div class="grid">
+    {% for order in object_list %}
+      <article class="card">
+        <h2><a href="{% url 'orders:studio_detail' order.pk %}">{{ order.title }}</a></h2>
+        <p>{{ order.customer.username }} · {{ order.get_status_display }}</p>
+      </article>
+    {% empty %}<p>No submitted orders yet.</p>{% endfor %}
+  </div>
+  {% include "shared/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load studio %}
+{% block content %}
+  <div class="heading"><h1>My orders</h1><a class="button" href="{% url 'orders:create' %}">New order</a></div>
+  <form method="get" class="filters">
+    <label>Search <input name="q" value="{{ request.GET.q }}" placeholder="Order title"></label>
+    <label>Status
+      <select name="status">
+        <option value="">All statuses</option>
+        {% for value, label in status_options %}
+          <option value="{{ value }}"{% if request.GET.status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Sort
+      <select name="sort">
+        <option value="">Newest</option>
+        <option value="oldest"{% if request.GET.sort == "oldest" %} selected{% endif %}>Oldest</option>
+        <option value="title"{% if request.GET.sort == "title" %} selected{% endif %}>Title</option>
+      </select>
+    </label>
+    <button>Apply</button>
+  </form>
+  <div class="grid">
+    {% for order in orders %}
+      <article class="card">
+        <span class="status {{ order.status|order_class }}">{{ order.get_status_display }}</span>
+        <h2><a href="{% url 'orders:detail' order.pk %}">{{ order.title }}</a></h2>
+        <p>{{ order.get_service_type_display }} · {{ order.created_at|date:"j M Y" }}</p>
+      </article>
+    {% empty %}<p>No matching orders.</p>{% endfor %}
+  </div>
+  <p><a href="{% url 'orders-api' %}">View my orders API</a></p>
+  {% include "shared/pagination.html" %}
+{% endblock %}
