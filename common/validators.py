@@ -1,7 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 
-#TODO how to replace
 validate_hex_color = RegexValidator(
     regex=r"\A#[0-9A-Fa-f]{6}\Z",
     message="Enter a color in #RRGGBB format.",
