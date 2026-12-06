@@ -36,13 +36,21 @@ class InventoryDetail(InventoryAccess, DetailView):
     pass
 
 
-class InventoryCreate(InventoryAccess, CreateView):
+class InventoryFormAccess:
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        if self.form_class is SchemeForm:
+            kwargs["owner"] = self.request.user
+        return kwargs
+
+
+class InventoryCreate(InventoryFormAccess, InventoryAccess, CreateView):
     def form_valid(self, form):
         form.instance.created_by = self.request.user
         return super().form_valid(form)
 
 
-class InventoryUpdate(InventoryAccess, UpdateView):
+class InventoryUpdate(InventoryFormAccess, InventoryAccess, UpdateView):
     template_name_suffix = "_update"
 
 
