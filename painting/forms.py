@@ -11,6 +11,11 @@ class PaintForm(forms.ModelForm):
 
 
 class SchemeForm(forms.ModelForm):
+    def __init__(self, *args, owner, **kwargs):
+        super().__init__(*args, **kwargs)
+        paints = self.fields["paints"]
+        paints.queryset = paints.queryset.filter(created_by=owner)
+
     class Meta:
         model = PaintScheme
         fields = ("name", "description", "paints", "is_public")
